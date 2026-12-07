@@ -36,7 +36,7 @@ scarf, sets out to light it.
 | Input | Does |
 | --- | --- |
 | Left click | walk, talk, take, use; on the satchel, pick up an item (click another item to combine) |
-| Right click | look closer; drop the item in hand |
+| Right click (or Shift-click, or a long press) | look closer; drop the item in hand |
 | Space | finish a line, or hold to show every hotspot |
 | 1-6 | pick an item, or a reply |
 | J | Pip's journal: tonight's tasks and what everyone remembers |

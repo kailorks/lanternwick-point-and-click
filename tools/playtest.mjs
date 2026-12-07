@@ -5,12 +5,13 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const game = join(root, 'game');
 const chrome = process.argv[2] ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const PORT = 9362;
+const PORT = 9362 + Math.floor(Math.random() * 400);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const server = createServer((req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
@@ -19,7 +20,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
 }).listen(0);
 const site = `http://127.0.0.1:${server.address().port}/`;
-const profile = join(root, '.playtest-profile');
+const profile = join(tmpdir(), `lanternwick-playtest-${process.pid}-${Date.now()}`);
 const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--window-size=1280,800', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -28,6 +29,7 @@ for (let i = 0; i < 80 && !wsUrl; i += 1) {
   try { wsUrl = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((p) => p.type === 'page')?.webSocketDebuggerUrl; } catch { /* starting */ }
   if (!wsUrl) await pause(150);
 }
+if (!wsUrl) throw new Error(`headless Chrome did not answer on port ${PORT}`);
 const socket = new WebSocket(wsUrl);
 await new Promise((done) => socket.addEventListener('open', done));
 let next = 1;
@@ -150,5 +152,5 @@ try {
   browser.kill();
   server.close();
   await pause(500);
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Chrome still holds a file; the OS temp folder clears it later */ }
 }
