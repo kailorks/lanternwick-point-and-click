@@ -3,7 +3,7 @@
 import { SCENE_H, STRIP, VIEW } from './config.js';
 import { offscreen, vignette } from './paint.js';
 import { drawPip } from './actors.js';
-import { clearSave, give, load, newState, save, take } from './state.js';
+import { clearSave, give, load, newState, onRemember, save, take } from './state.js';
 import { createDialogue, advance, chooseOption, enqueue, isBusy, pump, tickDialogue } from './dialogue.js';
 import { GOALS, TASKS, combineItems, hintFor, lookSpot, useItemOn, useSpot } from './story.js';
 import { ITEMS, drawItemIcon } from './items.js';
@@ -16,6 +16,7 @@ import { choiceAt, drawDialogue } from './ui/dialogue-box.js';
 import { drawCursor } from './ui/cursor.js';
 import { drawGlints, drawHoverGlow, drawSpotTags } from './ui/hotspot-marks.js';
 import { drawJournal } from './ui/journal.js';
+import { drawNotice } from './ui/notice.js';
 import { drawEnding, drawTitle, titleButtons } from './screens.js';
 import { dock } from './scenes/dock.js';
 import { teahouse } from './scenes/teahouse.js';
@@ -66,6 +67,7 @@ const game = {
   pointer: null,
   offer: null,
   journalOpen: false,
+  notice: null,
   hoverButton: null,
   lastExit: null,
 
@@ -90,6 +92,8 @@ const game = {
   finish() { this.mode = 'end'; this.endAt = this.t; save(this.state); },
 };
 window.lanternwick = game;
+const MEMORY_NAMES = { ansel: 'Ansel', brindle: 'Brindle', mossy: 'Mossy' };
+onRemember((who) => { game.notice = { text: `${MEMORY_NAMES[who]} will remember that.`, at: game.t }; game.sfx('shimmer'); });
 
 function startNew() {
   clearSave();
@@ -277,6 +281,7 @@ function draw() {
     drawHud(ctx, game);
     drawDialogue(ctx, game, t);
   }
+  if (game.mode === 'play') drawNotice(ctx, game.notice, t);
   if (game.journalOpen && game.mode === 'play') drawJournal(ctx, game, TASKS);
   drawInventory(ctx, game, t);
   if (game.fade > 0) { ctx.fillStyle = `rgba(4,5,12,${game.fade})`; ctx.fillRect(0, 0, VIEW.width, VIEW.height); }

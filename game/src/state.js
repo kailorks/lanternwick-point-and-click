@@ -32,9 +32,15 @@ export function setFlag(state, name, value = true) {
   state.flags[name] = value;
 }
 
+let memoryListener = null;
+/** Lets the game show a notice each time someone stores a new memory. */
+export function onRemember(fn) { memoryListener = fn; }
+
 /** Writes a fact into a character's memory once. */
 export function remember(state, who, fact) {
-  if (!state.memory[who].includes(fact)) state.memory[who].push(fact);
+  if (state.memory[who].includes(fact)) return;
+  state.memory[who].push(fact);
+  memoryListener?.(who, fact);
 }
 
 export const recalls = (state, who, fact) => state.memory[who].includes(fact);

@@ -201,7 +201,7 @@ function giveTea(game) {
   const steps = [
     act(() => { game.lose('tea'); setFlag(s, 'gaveTea'); remember(s, 'ansel', 'bitter'); }),
     line('ansel', 'Bitter. Black. Not a drop of honey...'),
-    line('ansel', recalls(s, 'ansel', 'sweet') ? 'And you came back with it right, after that honeyed cup. That counts twice.' : 'You listened, Pip. Most folk don\'t.'),
+    line('ansel', recalls(s, 'ansel', 'sweet') ? 'Bitter this time. I haven’t forgotten that honeyed cup you brought me, Pip. That counts twice.' : 'You listened, Pip. Most folk don\'t.'),
   ];
   if (recalls(s, 'mossy', 'petted')) steps.push(line('ansel', 'Mossy trusts you, too. She trusts nobody.'));
   steps.push(

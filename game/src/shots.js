@@ -37,7 +37,8 @@ export function setupShot(game, name, { SCENES }) {
     Object.assign(s.pip, { x: 790, y: 622, tx: 790, ty: 622, facing: 1 });
     game.state = s;
     game.scene = SCENES.dock;
-    showLine(game, 'ansel', 'And you came back with it right, after that honeyed cup. That counts twice.');
+    showLine(game, 'ansel', 'Bitter this time. I haven’t forgotten that honeyed cup you brought me, Pip. That counts twice.');
+    game.notice = { text: 'Ansel will remember that.', at: 7.3 - 0.8 };
     Object.assign(game.pointer, { x: 606, y: 300 });
     game.hover = SCENES.dock.hotspots.find((h) => h.id === 'lamp');
     game.mossyAwake = 99;
