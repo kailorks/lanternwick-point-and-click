@@ -84,7 +84,7 @@ export function setupShot(game, name, { SCENES }) {
     game.pointer.inside = false;
   } else if (name === 'end') {
     const s = stateAt(6);
-    s.inventory = ['boathook', 'key'];
+    s.inventory = ['boathook'];
     s.steps = 4180;
     Object.assign(s.pip, { x: 700, y: 620, tx: 700, ty: 620, facing: 1 });
     game.state = s;

@@ -121,7 +121,7 @@ try {
   await useItem('tea', 930, 420);
   await expect('Ansel gives the key', `${S}.flags.gaveTea && ${S}.inventory.includes('key')`);
   await useItem('key', 594, 240);
-  await expect('the lamp hatch is open', `${S}.flags.hatchOpen`);
+  await expect('the lamp hatch is open and the key stays in its lock', `${S}.flags.hatchOpen && !${S}.inventory.includes('key')`);
   await act(60, 380); // up the tower
   await expect('on the bell tower', `${S}.scene === 'belltower'`);
   await act(670, 200); // ring the bell

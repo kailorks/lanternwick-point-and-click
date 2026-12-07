@@ -72,6 +72,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `game/src/ui/*.js` | top bar, satchel, speech panel, cursor, hotspot marks, journal, memory notice |
 | `game/src/screens.js` | title and ending |
 | `game/src/shots.js` | the screenshot scenes |
+| `main.ts` | the hand-in: checks the screenshots against the judge's gate, copies the game, writes the dossier |
+| `tools/playtest.mjs`, `tools/shoot.mjs` | the real-click playthrough and the screenshot renderer |
 
 Original idea, art, names, sound and music. MIT licensed.
 

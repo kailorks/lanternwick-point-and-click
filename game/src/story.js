@@ -144,7 +144,7 @@ export function useItemOn(game, item, id) {
       ]);
     case 'key>lamp':
       if (flag(s, 'hatchOpen')) return say('pip', 'The hatch is already open.');
-      return game.run([act(() => { setFlag(s, 'hatchOpen'); game.sfx('click'); }), line('pip', 'Click! The hatch swings open. The wick is dry and waiting for a flame.')]);
+      return game.run([act(() => { setFlag(s, 'hatchOpen'); game.lose('key'); game.sfx('click'); }), line('pip', 'Click! The hatch swings open. The wick is dry and waiting for a flame. I’ll leave the key in the lock for Ansel.')]);
     case 'moths>lamp':
       if (!flag(s, 'hatchOpen')) return say('pip', 'The moths can\'t get in. The lamp hatch is still locked.');
       return game.run(finale(game));
