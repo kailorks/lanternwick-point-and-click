@@ -83,7 +83,8 @@ try {
   await pause(800);
   await evaluate('localStorage.clear()');
   await send('Page.navigate', { url: site });
-  await pause(800);
+  for (let i = 0; i < 100 && !(await evaluate('Boolean(window.lanternwick)')); i += 1) await pause(100);
+  await pause(300);
   await click(640, 396); // Begin the night
   await talkThrough();
   await expect('the game starts on the dock', `window.lanternwick.mode === 'play' && ${S}.scene === 'dock'`);
