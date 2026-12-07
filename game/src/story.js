@@ -58,7 +58,7 @@ export function useSpot(game, id) {
     case 'cakes':
       if (!flag(s, 'stoveLit')) return say('brindle', 'Ah-ah! Those are for paying guests. Warm my stove and we\'ll talk.');
       return game.run([line('brindle', 'Go on, take one. You brought the wood, you\'ve earned it.'), act(() => { setFlag(s, 'gotCake'); game.gain('cake'); })]);
-    case 'chart': case 'window': case 'view': case 'ferry': case 'garland': case 'shelves': case 'teapot': case 'moon': return lookSpot(game, id);
+    case 'chart': case 'window': case 'view': case 'ferry': case 'folk': case 'garland': case 'shelves': case 'teapot': case 'moon': return lookSpot(game, id);
     case 'gull': return game.run([act(() => game.sfx('nope')), line('pip', 'Shoo! ...It opens the other eye. That’s all I get.')]);
     case 'bell': return game.run(ringBell(game));
     case 'moths':
@@ -97,6 +97,7 @@ export function lookSpot(game, id) {
     ferry: 'The Margaret. Ansel named her for his wife. He never says more than that, and nobody asks.',
     garland: flag(s, 'lampLit') ? 'Every lantern in Lanternwick is lit now. Every single one.' : 'Paper lanterns for the Night of Returning. They all lead to the one lamp that is dark.',
     gull: 'A gull with one eye open, guarding nothing in particular.',
+    folk: flag(s, 'lampLit') ? 'The whole quay is cheering. Somebody is waving a scarf as red as mine.' : 'Half of Lanternwick is out on the far quay with lanterns, waiting for the ferry to bring someone home.',
     shelves: 'Forty jars of tea, each labelled in Brindle’s curly hand. One just says "FOR SAD DAYS".',
     teapot: flag(s, 'stoveLit') ? 'The blue teapot, warm now and smelling of smoke and black leaves.' : 'The blue teapot. Cold, like everything else in here tonight.',
     moon: 'Grandmother said the moon is a lamp somebody forgot to blow out.',

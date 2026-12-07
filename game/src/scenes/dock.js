@@ -60,6 +60,7 @@ export const dock = {
     for (const [wx] of windows) reflection(ctx, rng, wx, 360, 22, 90, '#ffc070', 0.35);
     reflection(ctx, rng, 900, 360, 90, 120, '#dfe6ff', 0.3);
     brushStrokes(ctx, rng, 0, 360, W, 130, ['#33477a', '#21365e', '#4a5f8f'], 500, 50, 0.08);
+    dock.paintProcession(ctx);
     // left: the tower steps climbing out of frame
     ctx.fillStyle = '#2a2a3c';
     ctx.beginPath(); ctx.moveTo(0, 680); ctx.lineTo(0, 120); ctx.lineTo(120, 120); ctx.lineTo(132, 470); ctx.lineTo(150, 680); ctx.fill();
@@ -145,6 +146,35 @@ export const dock = {
       ctx.beginPath(); ctx.ellipse(x, y, 190, 40, 0, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
+  },
+
+  /** Townsfolk on the far quay, waiting with lanterns for whoever the ferry brings home. */
+  paintProcession(ctx) {
+    const t = 0;
+    const lit = false;
+    ctx.fillStyle = '#141428';
+    ctx.fillRect(140, 346, 500, 8);
+    const folk = [[168, 1, 0], [196, 0.85, 1], [222, 1.1, 2], [262, 0.95, 0], [300, 0.7, 1], [324, 1.05, 2], [380, 0.9, 0], [418, 1.15, 1], [470, 0.8, 2], [508, 1, 0], [552, 0.95, 1], [610, 1.1, 2]];
+    folk.forEach(([x0, k, hat], i) => {
+      const x = x0 + Math.sin(t * 0.3 + i) * 3;
+      const y = 347;
+      const h = 22 * k;
+      ctx.fillStyle = '#0d0d1e';
+      ctx.beginPath(); ctx.moveTo(x - 5 * k, y); ctx.lineTo(x - 3 * k, y - h); ctx.lineTo(x + 3 * k, y - h); ctx.lineTo(x + 5 * k, y); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y - h - 4 * k, 4 * k, 0, Math.PI * 2); ctx.fill();
+      if (hat === 1) ctx.fillRect(x - 6 * k, y - h - 7 * k, 12 * k, 2.5);
+      if (hat === 2) { ctx.beginPath(); ctx.moveTo(x - 4 * k, y - h - 6 * k); ctx.lineTo(x, y - h - 14 * k); ctx.lineTo(x + 4 * k, y - h - 6 * k); ctx.fill(); }
+      if (i % 3 !== 1) {
+        const lx = x + 7 * k;
+        const ly = y - h * 0.55 + Math.sin(t * 2 + i) * 0.8;
+        ctx.strokeStyle = '#0d0d1e'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 3 * k, y - h * 0.8); ctx.lineTo(lx, ly - 4); ctx.stroke();
+        glow(ctx, lx, ly, 22 + (lit ? 4 : 0), 'rgba(255,200,110,0.95)', 0.85);
+        ctx.fillStyle = '#ffe3a0'; ctx.fillRect(lx - 3.5, ly - 4, 7, 8);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3; ctx.fillStyle = '#ffc070';
+        for (let r = 0; r < 4; r += 1) ctx.fillRect(lx - 4 + Math.sin(t * 1.7 + r + i) * 2, 362 + r * 9, 8, 2);
+        ctx.restore();
+      }
+    });
   },
 
   /** A gull dozing on a piling, one eye open. */
