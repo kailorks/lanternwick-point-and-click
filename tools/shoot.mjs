@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -17,7 +18,7 @@ const chrome = process.argv[2] ?? 'C:/Program Files/Google/Chrome/Application/ch
 const W = 1280;
 const H = 800;
 const LIMIT = 256 * 1024;
-const PORT = 9361;
+const PORT = 9361 + Math.floor(Math.random() * 400);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 
 const server = createServer((req, res) => {
@@ -27,7 +28,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
 }).listen(0);
 const site = `http://127.0.0.1:${server.address().port}`;
-const profile = join(root, '.shoot-profile');
+const profile = join(tmpdir(), `lanternwick-shoot-${process.pid}-${Date.now()}`);
 const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, `--window-size=${W},${H}`, '--hide-scrollbars', '--force-device-scale-factor=1', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -94,5 +95,5 @@ try {
   browser.kill();
   server.close();
   await pause(500);
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Chrome still holds a file; the OS temp folder clears it later */ }
 }
