@@ -20,6 +20,10 @@ scarf, sets out to light it.
 - **Story puzzles**: fish driftwood out with a boathook, light Brindle's stove, choose how Ansel
   takes his tea (his mug says it), bait a jar with honey cake for the moths, open the lamp hatch
   with his key and set the moths free inside.
+- **Try anything on anyone**: offer Ansel, Brindle or Mossy whatever is in the satchel and each
+  answers in character (Mossy is insulted by tea; offer Ansel a honey cake after the honeyed tea and
+  he has words). Right click anything for a closer look: the Margaret, the festival lanterns, the
+  townsfolk waiting on the far quay.
 - **Townsfolk who remember**: every character keeps a memory of what Pip did. Bring Ansel honey and
   he sends it back, and mentions it when you return; ring the tower bell and he heard it; pet Mossy
   and Ansel notices she trusts you. A gold notice says so each time ("Ansel will remember that."),
