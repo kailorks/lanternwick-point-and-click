@@ -53,6 +53,14 @@ export const belltower = {
     verticalGradient(ctx, 0, 544, W, SCENE_H - 544, [[0, '#4a4258'], [1, '#26222e']]);
     for (let i = 0; i < 8; i += 1) { ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(0, 556 + i * 16 + i * i * 0.6, W, 2); }
     brushStrokes(ctx, rng, 0, 544, W, 140, ['#5a5268', '#2e2a38'], 300, 36, 0.14);
+    // moonlight through the left arch, pooling on the stones
+    const pool = ctx.createRadialGradient(330, 610, 10, 330, 610, 300);
+    pool.addColorStop(0, 'rgba(200,215,255,0.22)'); pool.addColorStop(1, 'rgba(200,215,255,0)');
+    ctx.fillStyle = pool; ctx.beginPath(); ctx.ellipse(330, 610, 300, 70, 0, 0, Math.PI * 2); ctx.fill();
+    // the bell's warm sheen on the floor beneath it
+    const sheen = ctx.createRadialGradient(670, 600, 10, 670, 600, 240);
+    sheen.addColorStop(0, 'rgba(255,190,110,0.18)'); sheen.addColorStop(1, 'rgba(255,190,110,0)');
+    ctx.fillStyle = sheen; ctx.beginPath(); ctx.ellipse(670, 600, 240, 56, 0, 0, Math.PI * 2); ctx.fill();
     // trapdoor and stairs down on the right
     ctx.fillStyle = '#1a1620'; ctx.beginPath(); ctx.moveTo(1010, 640); ctx.lineTo(1180, 640); ctx.lineTo(1150, 600); ctx.lineTo(1040, 600); ctx.fill();
     ctx.fillStyle = '#5a3e2c'; ctx.save(); ctx.translate(1040, 600); ctx.rotate(-1.2); ctx.fillRect(0, -6, 60, 110); ctx.restore();
@@ -86,6 +94,7 @@ export const belltower = {
     // the moth swarm circling the cold lantern hook, until they are caught
     if (!flag(s, 'gotMoths')) {
       ctx.strokeStyle = '#1a1620'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(1040, 40); ctx.lineTo(1040, 200); ctx.arc(1050, 200, 10, Math.PI, 0.3, true); ctx.stroke();
+      glow(ctx, 1046, 240, 220, 'rgba(255,200,110,0.6)', 0.35);
       for (let i = 0; i < 12; i += 1) {
         const a = t * (0.8 + (i % 3) * 0.3) + i * 0.52;
         drawMoth(ctx, 1046 + Math.cos(a) * (50 + (i % 4) * 14), 230 + Math.sin(a * 1.3) * (40 + (i % 3) * 12), t, i, 0.9);
