@@ -149,6 +149,8 @@ export const teahouse = {
     { id: 'cakes', label: 'Honey cakes', verb: 'take', rect: [1006, 346, 98, 72], stand: [1060, 610], face: 1, when: (s) => !flag(s, 'gotCake') },
     { id: 'chart', label: 'Tea chart', verb: 'look', rect: [330, 120, 170, 200], stand: [470, 600], face: -1 },
     { id: 'window', label: 'Round window', verb: 'look', rect: [548, 98, 184, 184], stand: [640, 600], face: 1 },
+    { id: 'shelves', label: 'tea jars', verb: 'look', rect: [880, 92, 340, 180], stand: [1000, 600], face: 1 },
+    { id: 'teapot', label: 'the blue teapot', verb: 'look', rect: [736, 362, 90, 60], stand: [760, 610], face: 1 },
     { id: 'toDock', label: 'Back to the dock', verb: 'exit', rect: [40, 250, 140, 300], stand: [150, 620], face: -1, to: 'dock' },
   ],
 };

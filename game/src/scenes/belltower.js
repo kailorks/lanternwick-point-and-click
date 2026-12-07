@@ -98,6 +98,7 @@ export const belltower = {
     { id: 'moths', label: 'Glow-moths', action: 'Catch', verb: 'use', rect: [960, 150, 180, 170], stand: [960, 620], face: 1, when: (s) => !flag(s, 'gotMoths') },
     { id: 'jar', label: 'Jar on the sill', verb: 'take', rect: [186, 412, 60, 66], stand: [260, 610], face: -1, when: (s) => !flag(s, 'gotJar') },
     { id: 'view', label: 'View of Lanternwick', verb: 'look', rect: [480, 330, 380, 160], stand: [560, 610], face: 1 },
+    { id: 'moon', label: 'the moon', verb: 'look', rect: [216, 76, 90, 90], stand: [300, 610], face: -1 },
     { id: 'toDockFromTower', label: 'Stairs down to the dock', verb: 'exit', rect: [1010, 560, 180, 90], stand: [1090, 630], face: 1, to: 'dock' },
   ],
 };
