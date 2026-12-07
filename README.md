@@ -22,10 +22,12 @@ scarf, sets out to light it.
   with his key and set the moths free inside.
 - **Townsfolk who remember**: every character keeps a memory of what Pip did. Bring Ansel honey and
   he sends it back, and mentions it when you return; ring the tower bell and he heard it; pet Mossy
-  and Ansel notices she trusts you. The ending card lists what the town remembers.
+  and Ansel notices she trusts you. A gold notice says so each time ("Ansel will remember that."),
+  Pip's journal (J) lists what each of them remembers, and the ending card sums it up.
 - **Feel**: the cursor changes to say what answers back (talk, take, use, look, exit, or the item
   in hand) with a label naming the action; hold Space to tag every hotspot; dialogue types out and
-  skips on click; the game saves itself after every step.
+  skips on click; double-click an exit to skip the walk; H gives a hint from Pip; the game saves
+  itself after every step.
 - **Sound**: footsteps, chimes, the bell, the fire, a purr and a music-box tune over lapping water,
   all synthesized with WebAudio.
 
@@ -36,7 +38,9 @@ scarf, sets out to light it.
 | Left click | walk, talk, take, use; on the satchel, pick up an item (click another item to combine) |
 | Right click | look closer; drop the item in hand |
 | Space | finish a line, or hold to show every hotspot |
-| 1-8 | pick an item, or a reply |
+| 1-6 | pick an item, or a reply |
+| J | Pip's journal: tonight's tasks and what everyone remembers |
+| H | a hint, in Pip's words |
 | M | sound on or off |
 
 ## Run it
@@ -65,7 +69,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `game/src/paint.js` | painterly helpers: glows, brush strokes, grain, reflections |
 | `game/src/walk.js` | walking and depth scale |
 | `game/src/audio.js` | synthesized sound and music |
-| `game/src/ui/*.js` | top bar, satchel, speech panel, cursor, hotspot marks |
+| `game/src/ui/*.js` | top bar, satchel, speech panel, cursor, hotspot marks, journal, memory notice |
 | `game/src/screens.js` | title and ending |
 | `game/src/shots.js` | the screenshot scenes |
 
