@@ -16,7 +16,7 @@ export function drawGlints(ctx, spots, t) {
     const c = spotCenter(spot);
     const p = (Math.sin(t * 2.2 + i * 1.9) + 1) / 2;
     const x = c.x + Math.sin(i * 7.1) * spot.rect[2] * 0.2;
-    const y = spot.rect[1] + Math.min(30, spot.rect[3] * 0.25);
+    const y = spot.verb === 'talk' ? spot.rect[1] - 8 : spot.rect[1] + Math.min(30, spot.rect[3] * 0.25);
     glow(ctx, x, y, 20 + p * 12, 'rgba(255,240,190,0.9)', 0.45 + p * 0.4);
     ctx.save();
     ctx.translate(x, y); ctx.rotate(t * 0.8 + i);

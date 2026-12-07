@@ -2,7 +2,7 @@
 export const VIEW = { width: 1280, height: 800 };
 /** The painted scene fills the top; the inventory strip sits beneath it. */
 export const SCENE_H = 680;
-export const STRIP = { y: 680, height: 120, slot: 92, gap: 14, x0: 330 };
+export const STRIP = { y: 680, height: 120, slot: 100, gap: 16, x0: 352 };
 export const TOPBAR_H = 46;
 
 export const WALK_SPEED = 330; // pixels a second at full scale

@@ -64,6 +64,13 @@ export function setupShot(game, name, { SCENES }) {
     game.reveal = true;
     Object.assign(game.pointer, { x: 1010, y: 250 });
     game.hover = SCENES.belltower.hotspots.find((h) => h.id === 'moths');
+  } else if (name === 'journal') {
+    const s = stateAt(4);
+    s.inventory = ['boathook', 'key', 'cake', 'jar'];
+    game.state = s;
+    game.scene = SCENES.belltower;
+    game.journalOpen = true;
+    game.pointer.inside = false;
   } else if (name === 'end') {
     const s = stateAt(6);
     s.inventory = ['boathook', 'key'];

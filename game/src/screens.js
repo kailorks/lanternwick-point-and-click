@@ -28,7 +28,7 @@ export function drawTitle(ctx, game, t, hasSave) {
   }
   ctx.fillStyle = '#e9d6b0';
   ctx.font = `18px ${FONT.serif}`;
-  ctx.fillText('Mouse to walk, talk and use  ·  right click to look  ·  Space shows hotspots  ·  M for sound', 640, 520);
+  ctx.fillText('Click to walk, talk and use  ·  right click to look  ·  Space: hotspots  ·  H: hint  ·  J: journal  ·  M: sound', 640, 520);
   ctx.textAlign = 'left';
 }
 

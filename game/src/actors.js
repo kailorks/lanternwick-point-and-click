@@ -86,6 +86,16 @@ export function drawAnsel(ctx, x, y, s, t, talking = false, cheered = false) {
   ctx.fillStyle = coat;
   ctx.beginPath(); ctx.moveTo(-22, -222); ctx.quadraticCurveTo(-52, -160, -40, -92); ctx.lineTo(40, -92); ctx.quadraticCurveTo(48, -170, 16, -226); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#d4a24a'; for (let i = 0; i < 4; i += 1) { ctx.beginPath(); ctx.arc(0, -200 + i * 26, 3.2, 0, Math.PI * 2); ctx.fill(); }
+  // lapels, a patch pocket with a pipe, and a mustard muffler at the throat
+  ctx.fillStyle = '#46548a';
+  ctx.beginPath(); ctx.moveTo(-18, -222); ctx.lineTo(-4, -170); ctx.lineTo(-26, -196); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(14, -224); ctx.lineTo(4, -170); ctx.lineTo(26, -198); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#28305a'; ctx.fillRect(12, -150, 22, 18);
+  ctx.strokeStyle = '#7a4a2a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(20, -150); ctx.lineTo(22, -164); ctx.stroke();
+  ctx.fillStyle = '#7a4a2a'; ctx.beginPath(); ctx.ellipse(24, -167, 5, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d9a43a';
+  ctx.beginPath(); ctx.ellipse(-1, -224, 20, 9, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-14, -222); ctx.quadraticCurveTo(-24, -200 + sway, -20, -184 + sway); ctx.lineTo(-10, -186 + sway); ctx.quadraticCurveTo(-12, -204, -4, -220); ctx.fill();
   // wing-arm holding the pole
   ctx.fillStyle = '#28305a';
   ctx.beginPath(); ctx.moveTo(-18, -210); ctx.quadraticCurveTo(-60, -180, -50, -150); ctx.quadraticCurveTo(-36, -160, -12, -180); ctx.fill();

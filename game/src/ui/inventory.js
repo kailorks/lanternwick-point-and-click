@@ -4,10 +4,20 @@ import { FONT, STRIP, VIEW } from '../config.js';
 import { ITEMS, drawItemIcon } from '../items.js';
 import { roundRect } from '../paint.js';
 
-export const SLOTS = 8;
+export const SLOTS = 6;
+
+/** The two buttons at the right end of the strip. */
+export const STRIP_BUTTONS = [
+  { id: 'journal', label: 'Journal  (J)', x: 1074, y: 692, w: 186, h: 44 },
+  { id: 'hint', label: 'Hint  (H)', x: 1074, y: 744, w: 186, h: 44 },
+];
+
+export function buttonAt(x, y) {
+  return STRIP_BUTTONS.find((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) ?? null;
+}
 
 export function slotRect(i) {
-  return { x: STRIP.x0 + i * (STRIP.slot + STRIP.gap), y: STRIP.y + 14, w: STRIP.slot, h: STRIP.slot };
+  return { x: STRIP.x0 + i * (STRIP.slot + STRIP.gap), y: STRIP.y + 10, w: STRIP.slot, h: STRIP.slot };
 }
 
 export function slotAt(x, y) {
@@ -34,7 +44,7 @@ export function drawInventory(ctx, game, t) {
   ctx.fillStyle = '#e9d6b0'; ctx.font = `15px ${FONT.serif}`;
   ctx.fillText('Left click: walk, use, talk', 28, STRIP.y + 64);
   ctx.fillText('Right click: look closer', 28, STRIP.y + 84);
-  ctx.fillText('Space: hotspots  ·  H: hint', 28, STRIP.y + 104);
+  ctx.fillText(game.muted ? 'Space: hotspots · M: sound off' : 'Space: hotspots · M: sound on', 28, STRIP.y + 104);
   for (let i = 0; i < SLOTS; i += 1) {
     const r = slotRect(i);
     const item = s.inventory[i];
@@ -47,7 +57,7 @@ export function drawInventory(ctx, game, t) {
     ctx.strokeStyle = selected ? '#ffd36a' : hover ? '#e9c088' : '#7a5a3a';
     ctx.stroke();
     if (item) {
-      drawItemIcon(ctx, item, r.x + r.w / 2, r.y + r.h / 2 - 8 - (selected ? 6 : 0), 62, t);
+      drawItemIcon(ctx, item, r.x + r.w / 2, r.y + r.h / 2 - 9 - (selected ? 6 : 0), 70, t);
       ctx.fillStyle = selected ? '#ffe7a6' : '#e9d6b0';
       ctx.font = `bold 13px ${FONT.serif}`;
       ctx.textAlign = 'center';
@@ -58,9 +68,17 @@ export function drawInventory(ctx, game, t) {
       ctx.beginPath(); ctx.arc(r.x + r.w / 2, r.y + r.h / 2, 16, 0, Math.PI * 2); ctx.fill();
     }
   }
-  // sound toggle
-  ctx.fillStyle = '#e9d6b0'; ctx.font = `14px ${FONT.serif}`; ctx.textAlign = 'right';
-  ctx.fillText(game.muted ? 'M: sound off' : 'M: sound on', VIEW.width - 24, STRIP.y + 104);
-  ctx.textAlign = 'left';
+  for (const b of STRIP_BUTTONS) {
+    const hot = game.hoverButton === b.id;
+    roundRect(ctx, b.x, b.y, b.w, b.h, 12);
+    ctx.fillStyle = hot ? '#ffd36a' : '#e9d6b0';
+    ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#7a5a3a'; ctx.stroke();
+    ctx.fillStyle = '#2b1a14';
+    ctx.font = `bold 18px ${FONT.serif}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(b.label, b.x + b.w / 2, b.y + 28);
+    ctx.textAlign = 'left';
+  }
 }
 

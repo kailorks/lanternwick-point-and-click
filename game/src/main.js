@@ -11,10 +11,11 @@ import { playSfx, startAudio, toggleMute } from './audio.js';
 import { bindInput } from './input.js';
 import { clampToWalk, scaleAt, stepWalk } from './walk.js';
 import { drawHud } from './ui/hud.js';
-import { drawInventory, slotAt } from './ui/inventory.js';
+import { buttonAt, drawInventory, slotAt } from './ui/inventory.js';
 import { choiceAt, drawDialogue } from './ui/dialogue-box.js';
 import { drawCursor } from './ui/cursor.js';
 import { drawGlints, drawHoverGlow, drawSpotTags } from './ui/hotspot-marks.js';
+import { drawJournal } from './ui/journal.js';
 import { drawEnding, drawTitle, titleButtons } from './screens.js';
 import { dock } from './scenes/dock.js';
 import { teahouse } from './scenes/teahouse.js';
@@ -64,6 +65,9 @@ const game = {
   bellSwing: 0,
   pointer: null,
   offer: null,
+  journalOpen: false,
+  hoverButton: null,
+  lastExit: null,
 
   run(steps) { enqueue(this.dialogue, steps); pump(this.dialogue, this); },
   onLine(step) { this.speaker = step.who; status.textContent = `${step.who}: ${step.text}`; },
@@ -140,6 +144,7 @@ function primary(x, y) {
     if (game.t - game.endAt > 2) { clearSave(); game.mode = 'title'; game.state = newState(); game.scene = dock; }
     return;
   }
+  if (game.journalOpen) { game.journalOpen = false; return; }
   if (isBusy(game.dialogue)) {
     if (game.dialogue.choice) { const i = choiceAt(game, x, y); if (i >= 0) chooseOption(game.dialogue, game, i); } else advance(game.dialogue, game);
     if (!isBusy(game.dialogue)) game.speaker = null;
@@ -147,6 +152,9 @@ function primary(x, y) {
   }
   const s = game.state;
   if (y >= STRIP.y) {
+    const button = buttonAt(x, y);
+    if (button?.id === 'journal') { game.journalOpen = true; game.sfx('blip'); return; }
+    if (button?.id === 'hint') { game.run([{ who: 'pip', text: hintFor(s) }]); return; }
     const i = slotAt(x, y);
     const item = s.inventory[i];
     if (!item) { s.selected = null; return; }
@@ -172,7 +180,13 @@ function primary(x, y) {
     });
     return;
   }
-  if (spot.verb === 'exit') { approach(spot, () => game.go(spot.to)); return; }
+  if (spot.verb === 'exit') {
+    const quick = game.lastExit && game.lastExit.id === spot.id && game.t - game.lastExit.at < 0.4;
+    game.lastExit = { id: spot.id, at: game.t };
+    if (quick) { game.pending = null; game.go(spot.to); return; }
+    approach(spot, () => game.go(spot.to));
+    return;
+  }
   approach(spot, () => useSpot(game, spot.id));
 }
 
@@ -203,6 +217,7 @@ function key(code) {
     game.state.selected = item && game.state.selected !== item ? item : null;
   }
   if (code === 'Escape') game.state.selected = null;
+  if (code === 'KeyJ') { game.journalOpen = !game.journalOpen; return; }
   if (code === 'KeyH' && !isBusy(dlg)) game.run([{ who: 'pip', text: hintFor(game.state) }]);
 }
 
@@ -225,6 +240,7 @@ function update(dt) {
   const p = game.pointer;
   game.reveal = input.held.has('Space') && !isBusy(game.dialogue);
   game.hoverSlot = p.y >= STRIP.y ? slotAt(p.x, p.y) : -1;
+  game.hoverButton = p.y >= STRIP.y ? buttonAt(p.x, p.y)?.id ?? null : null;
   if (game.dialogue.choice) { game.dialogue.hover = choiceAt(game, p.x, p.y); game.hover = null; return; }
   const item = game.state.inventory[game.hoverSlot];
   game.hover = item ? { kind: 'slot', item } : isBusy(game.dialogue) ? null : spotAt(p.x, p.y);
@@ -260,6 +276,7 @@ function draw() {
     drawHud(ctx, game);
     drawDialogue(ctx, game, t);
   }
+  if (game.journalOpen && game.mode === 'play') drawJournal(ctx, game, TASKS);
   drawInventory(ctx, game, t);
   if (game.fade > 0) { ctx.fillStyle = `rgba(4,5,12,${game.fade})`; ctx.fillRect(0, 0, VIEW.width, VIEW.height); }
   if (game.pointer.inside) drawCursor(ctx, game, game.pointer.x, game.pointer.y, t);

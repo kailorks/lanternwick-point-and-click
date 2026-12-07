@@ -60,7 +60,7 @@ async function talkThrough(pick = 0) {
   throw new Error('conversation never ended');
 }
 
-const SLOT = (i) => [330 + i * 106 + 46, 740];
+const SLOT = (i) => [352 + i * 116 + 50, 740];
 async function useItem(item, x, y, pick = 0) {
   const index = await evaluate(`window.lanternwick.state.inventory.indexOf('${item}')`);
   if (index < 0) throw new Error(`no ${item} in the satchel`);
