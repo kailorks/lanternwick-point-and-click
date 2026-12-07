@@ -2,7 +2,7 @@
 // a jar on the sill, and all of Lanternwick spread out below in the fog.
 import { SCENE_H, VIEW } from '../config.js';
 import { makeRng } from '../rng.js';
-import { blob, brushStrokes, glow, grain, reflection, verticalGradient } from '../paint.js';
+import { blob, brushStrokes, glow, grain, paintOver, reflection, verticalGradient } from '../paint.js';
 import { drawMoth } from '../actors.js';
 import { flag } from '../state.js';
 
@@ -58,6 +58,7 @@ export const belltower = {
     ctx.fillStyle = '#5a3e2c'; ctx.save(); ctx.translate(1040, 600); ctx.rotate(-1.2); ctx.fillRect(0, -6, 60, 110); ctx.restore();
     // windowsill shelf in the left arch
     ctx.fillStyle = '#5a5068'; ctx.fillRect(110, 470, 200, 20);
+    paintOver(ctx, rng, W, SCENE_H, 8000);
     grain(ctx, rng, W, SCENE_H, 10000, 0.06);
   },
 

@@ -2,7 +2,7 @@
 // Brindle's teahouse glowing on the right and the tower steps on the left.
 import { SCENE_H, VIEW } from '../config.js';
 import { makeRng } from '../rng.js';
-import { blob, brushStrokes, glow, grain, reflection, verticalGradient, vignette, wobblyShape } from '../paint.js';
+import { blob, brushStrokes, glow, grain, paintOver, reflection, verticalGradient, wobblyShape } from '../paint.js';
 import { drawAnsel, drawMoth, drawMossy } from '../actors.js';
 import { flag, has } from '../state.js';
 
@@ -128,6 +128,7 @@ export const dock = {
     // an oar against the tower wall
     ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(150, 640); ctx.lineTo(118, 420); ctx.stroke();
     ctx.fillStyle = '#8a6a44'; ctx.beginPath(); ctx.ellipse(116, 404, 9, 28, -0.15, 0, Math.PI * 2); ctx.fill();
+    paintOver(ctx, rng, W, SCENE_H, 9000, [[160, 320, 150, 100], [1020, 376, 76, 40]]);
     grain(ctx, rng, W, SCENE_H, 12000, 0.06);
   },
 

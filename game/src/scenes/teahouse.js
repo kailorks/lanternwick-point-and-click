@@ -2,7 +2,7 @@
 // a round window onto the dark canal.
 import { SCENE_H, VIEW } from '../config.js';
 import { makeRng } from '../rng.js';
-import { blob, brushStrokes, glow, grain, verticalGradient } from '../paint.js';
+import { blob, brushStrokes, glow, grain, paintOver, verticalGradient } from '../paint.js';
 import { drawBrindle } from '../actors.js';
 import { flag, has } from '../state.js';
 
@@ -77,6 +77,7 @@ export const teahouse = {
     verticalGradient(ctx, 52, 262, 116, 288, [[0, '#1a2040'], [1, '#2a3460']]);
     blob(ctx, 140, 300, 8, 8, '#f4efd8', 0.8);
     ctx.fillStyle = '#c9a050'; ctx.beginPath(); ctx.arc(150, 420, 6, 0, Math.PI * 2); ctx.fill();
+    paintOver(ctx, rng, W, SCENE_H, 8000, [[330, 120, 170, 200]]);
     grain(ctx, rng, W, SCENE_H, 10000, 0.05);
   },
 

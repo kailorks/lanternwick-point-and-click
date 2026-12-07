@@ -68,6 +68,36 @@ export function brushStrokes(ctx, rng, x, y, w, h, colors, count, size = 18, alp
   ctx.restore();
 }
 
+/**
+ * Re-paints a finished backdrop with short strokes, each in the colour already under it, so flat
+ * fills break up into visible brushwork. `keep` lists rectangles (lettering) left untouched.
+ */
+export function paintOver(ctx, rng, w, h, count = 7000, keep = []) {
+  const data = ctx.getImageData(0, 0, w, h).data;
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < count; i += 1) {
+    const x = rng() * w;
+    const y = rng() * h;
+    if (keep.some(([kx, ky, kw, kh]) => x > kx - 12 && x < kx + kw + 12 && y > ky - 12 && y < ky + kh + 12)) continue;
+    const o = ((y | 0) * w + (x | 0)) * 4;
+    const shade = rng.range(-14, 14);
+    const r = Math.max(0, Math.min(255, data[o] + shade));
+    const g = Math.max(0, Math.min(255, data[o + 1] + shade));
+    const b = Math.max(0, Math.min(255, data[o + 2] + shade * 1.2));
+    const len = rng.range(5, 16);
+    const ang = rng.range(-0.35, 0.35);
+    ctx.globalAlpha = rng.range(0.35, 0.7);
+    ctx.strokeStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
+    ctx.lineWidth = rng.range(2, 5);
+    ctx.beginPath();
+    ctx.moveTo(x - Math.cos(ang) * len / 2, y - Math.sin(ang) * len / 2);
+    ctx.lineTo(x + Math.cos(ang) * len / 2, y + Math.sin(ang) * len / 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 /** Fine speckle so flat fills read as paper and pigment. */
 export function grain(ctx, rng, w, h, count = 9000, alpha = 0.05) {
   ctx.save();
