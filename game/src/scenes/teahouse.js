@@ -146,7 +146,7 @@ export const teahouse = {
   hotspots: [
     { id: 'brindle', label: 'Brindle the tea-toad', verb: 'talk', rect: [820, 270, 170, 160], stand: [800, 610], face: 1 },
     { id: 'stove', label: 'the stove', action: 'Light', verb: 'use', rect: [210, 290, 190, 270], stand: [420, 610], face: -1 },
-    { id: 'cakes', label: 'Honey cakes', verb: 'take', rect: [1006, 346, 98, 72], stand: [1060, 610], face: 1, when: (s) => !flag(s, 'gotCake') },
+    { id: 'cakes', label: 'the honey cakes', verb: 'take', rect: [1006, 346, 98, 72], stand: [1060, 610], face: 1, when: (s) => !flag(s, 'gotCake') },
     { id: 'chart', label: 'Tea chart', verb: 'look', rect: [330, 120, 170, 200], stand: [470, 600], face: -1 },
     { id: 'window', label: 'Round window', verb: 'look', rect: [548, 98, 184, 184], stand: [640, 600], face: 1 },
     { id: 'shelves', label: 'tea jars', verb: 'look', rect: [880, 92, 340, 180], stand: [1000, 600], face: 1 },

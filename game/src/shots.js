@@ -43,17 +43,16 @@ export function setupShot(game, name, { SCENES }) {
     game.hover = SCENES.dock.hotspots.find((h) => h.id === 'lamp');
     game.mossyAwake = 99;
   } else if (name === 'tea') {
+    // The stove roars back to life; Brindle will remember who brought the wood.
     const s = stateAt(2);
-    s.inventory = ['boathook'];
-    Object.assign(s.pip, { x: 470, y: 618, tx: 470, ty: 618, facing: 1 });
+    s.inventory = ['boathook', 'jar'];
+    Object.assign(s.pip, { x: 500, y: 622, tx: 500, ty: 622, facing: -1 });
     game.state = s;
     game.scene = SCENES.teahouse;
-    game.dialogue = createDialogue();
-    game.dialogue.choice = { choices: [{ text: 'Ansel. Bitter: his mug says NO HONEY.' }, { text: 'Ansel. With lots of honey!' }] };
-    game.dialogue.hover = 0;
-    game.speaker = 'brindle';
-    Object.assign(game.pointer, { x: 1050, y: 128 });
-    game.hover = null;
+    showLine(game, 'brindle', 'Oh, bless you, Pip! Driftwood burns sweetest of all.');
+    game.notice = { text: 'Brindle will remember that.', at: 7.3 - 0.8 };
+    Object.assign(game.pointer, { x: 1050, y: 392 });
+    game.hover = SCENES.teahouse.hotspots.find((h) => h.id === 'cakes');
   } else if (name === 'tower') {
     const s = stateAt(4);
     s.inventory = ['boathook', 'key', 'bait'];
