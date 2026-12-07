@@ -1,0 +1,4 @@
+.shoot-profile/
+.playtest-profile/
+out/
+node_modules/

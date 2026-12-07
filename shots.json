@@ -1,0 +1,6 @@
+[
+  { "name": "1-dock.jpg", "query": "?shot=cover" },
+  { "name": "2-teahouse.jpg", "query": "?shot=tea" },
+  { "name": "3-belltower.jpg", "query": "?shot=tower" },
+  { "name": "4-ending.jpg", "query": "?shot=end" }
+]
