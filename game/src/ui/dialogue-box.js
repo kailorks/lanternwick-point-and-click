@@ -4,6 +4,7 @@ import { FONT } from '../config.js';
 import { SPEAKERS } from '../dialogue.js';
 import { glow, roundRect, wrapText } from '../paint.js';
 import { drawAnsel, drawBrindle, drawMossy, drawPip } from '../actors.js';
+import { drawItemIcon } from '../items.js';
 
 const BOX = { x: 150, y: 58, w: 980, h: 128 };
 
@@ -18,6 +19,7 @@ function drawPortrait(ctx, who, x, y, t) {
   if (who === 'ansel') drawAnsel(ctx, x - 34, y + 465, 1.55, t, true);
   if (who === 'brindle') drawBrindle(ctx, x, y + 150, 1.0, t, true);
   if (who === 'mossy') drawMossy(ctx, x + 22, y + 34, 1.4, t, true);
+  if (who === 'narrator') drawItemIcon(ctx, 'moths', x, y + 4, 76, t);
   ctx.restore();
   ctx.lineWidth = 4; ctx.strokeStyle = SPEAKERS[who]?.color ?? '#fff';
   ctx.beginPath(); ctx.arc(x, y, 54, 0, Math.PI * 2); ctx.stroke();

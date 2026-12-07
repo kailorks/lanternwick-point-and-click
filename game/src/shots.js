@@ -64,6 +64,11 @@ export function setupShot(game, name, { SCENES }) {
     game.reveal = true;
     Object.assign(game.pointer, { x: 1010, y: 250 });
     game.hover = SCENES.belltower.hotspots.find((h) => h.id === 'moths');
+  } else if (name === 'intro') {
+    game.state = newState();
+    game.scene = SCENES.dock;
+    showLine(game, 'narrator', 'The Night of Returning. Every lamp in Lanternwick is lit... all but one.');
+    game.pointer.inside = false;
   } else if (name === 'title') {
     game.state = newState();
     game.scene = SCENES.dock;
