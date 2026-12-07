@@ -114,6 +114,11 @@ try {
   await act(110, 400); // back to the dock
   await useItem('sweettea', 930, 420);
   await expect('Ansel refuses the honey and remembers it', `${S}.memory.ansel.includes('sweet') && ${S}.inventory.includes('sweettea')`);
+  await click(...SLOT(await evaluate(`${S}.inventory.indexOf('cake')`)));
+  await click(930, 420); // offer him a honey cake too
+  for (let i = 0; i < 60 && !(await evaluate('Boolean(window.lanternwick.dialogue.line)')); i += 1) await pause(100);
+  await expect('offered honey cake, Ansel brings up the honey tea', `(window.lanternwick.dialogue.line?.text ?? '').includes('Honey again')`);
+  await talkThrough();
   await act(1156, 500);
   await act(900, 360); // Brindle swaps it for bitter tea
   await expect('Brindle remembers being sent back and swaps the tea', `${S}.memory.brindle.includes('sentBack') && ${S}.inventory.includes('tea')`);

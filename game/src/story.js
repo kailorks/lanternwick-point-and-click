@@ -161,6 +161,19 @@ export function useItemOn(game, item, id) {
     case 'driftwood>lamp': return say('pip', 'Wood won\'t fit in a lamp. It needs a flame, not fuel.');
     case 'boathook>lamp': return say('pip', 'Poking it won\'t light it.');
     case 'boathook>ansel': return say('ansel', 'Mind the beak with that thing.');
+    case 'boathook>mossy': return say('pip', 'I am not poking Mossy with a boathook. She would never forgive me.');
+    case 'cake>ansel':
+      return say('ansel', recalls(s, 'ansel', 'sweet') ? 'Honey again? Pip. We have talked about this.' : 'A honey cake? I am a heron, child. Something up in the tower might want it, though.');
+    case 'cake>brindle': return say('brindle', 'Keep it, dear, it\'s yours. The glow-moths up the bell tower go silly for my honey cakes.');
+    case 'driftwood>ansel': return say('ansel', 'Firewood is no use to me. Brindle\'s stove has been cold all evening.');
+    case 'driftwood>mossy': return say('pip', 'Mossy bats the driftwood once, then decides it is beneath her.');
+    case 'jar>ansel': return say('ansel', 'An empty jar. Fill it with something bright and you might have yourself a lantern.');
+    case 'jar>brindle': return say('brindle', 'Moth jars, we called those when I was a tadpole. A bit of honey inside, and in they go.');
+    case 'key>ansel': return say('ansel', 'No, you keep it until the lamp is lit. My wings shake too much for that little lock now.');
+    case 'tea>mossy': case 'sweettea>mossy': return say('pip', 'Mossy sniffs the tea and walks away looking insulted.');
+    case 'bait>mossy': return say('pip', 'Mossy licks a little honey off the rim. Hey! That is for the moths.');
+    case 'moths>mossy': return say('pip', 'Mossy\'s eyes go huge and round. I hold the jar up high, out of reach.');
+    case 'moths>brindle': return say('brindle', 'Oh, look at them glow! Now go on, dear, the lamp, the lamp!');
     default:
       return say('pip', `Use the ${ITEMS[item].name.toLowerCase()} there? I can't see how that would help.`);
   }
