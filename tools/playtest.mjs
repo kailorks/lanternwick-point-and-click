@@ -88,6 +88,11 @@ try {
   await click(640, 396); // Begin the night
   await talkThrough();
   await expect('the game starts on the dock', `window.lanternwick.mode === 'play' && ${S}.scene === 'dock'`);
+  for (const [x, y, word] of [[750, 400, 'Margaret'], [400, 250, 'lanterns'], [1050, 420, 'gull'], [440, 330, 'quay']]) {
+    await click(x, y, 'right');
+    await expect(`looking closer mentions ${word}`, `(window.lanternwick.dialogue.line?.text ?? '').includes('${word}')`);
+    await talkThrough();
+  }
   await act(930, 420, 1); // talk to Ansel, the cheeky reply
   await expect('Ansel sets the goal and remembers the cheek', `${S}.flags.metAnsel && ${S}.memory.ansel.includes('cheeky')`);
   await act(380, 470); // pet Mossy
