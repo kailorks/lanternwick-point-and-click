@@ -110,7 +110,52 @@ export const dock = {
     ctx.fillStyle = '#4a3020'; ctx.font = '10px Georgia';
     ['NIGHT OF', 'RETURNING', '~', 'last ferry', 'sails when', 'the lamp', 'burns'].forEach((l, i) => ctx.fillText(l, 177, 346 + i * 10));
     ctx.fillStyle = '#b5493b'; ctx.beginPath(); ctx.arc(203, 334, 3, 0, Math.PI * 2); ctx.fill();
+    // warm pools on the planks under the garland
+    for (const [px, py, c] of [[300, 560, 'rgba(255,170,90,0.16)'], [470, 600, 'rgba(255,200,110,0.14)'], [760, 640, 'rgba(255,150,90,0.12)'], [980, 600, 'rgba(120,210,200,0.08)']]) {
+      const pool = ctx.createRadialGradient(px, py, 0, px, py, 170);
+      pool.addColorStop(0, c); pool.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = pool; ctx.beginPath(); ctx.ellipse(px, py, 170, 50, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // a coil of rope and a lobster pot by the bollards
+    ctx.strokeStyle = '#a88a5a'; ctx.lineWidth = 5;
+    for (let r = 8; r < 30; r += 6) { ctx.beginPath(); ctx.ellipse(470, 600, r * 1.6, r * 0.55, 0, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.strokeStyle = '#6a4a34'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(990, 640); ctx.lineTo(990, 590); ctx.quadraticCurveTo(1030, 560, 1070, 590); ctx.lineTo(1070, 640); ctx.stroke();
+    for (let x = 996; x < 1070; x += 12) { ctx.beginPath(); ctx.moveTo(x, 640); ctx.lineTo(x, 584 + Math.abs(x - 1030) * 0.4); ctx.stroke(); }
+    // flower boxes under the teahouse window
+    ctx.fillStyle = '#5a3424'; ctx.fillRect(1094, 348, 132, 16);
+    for (let i = 0; i < 9; i += 1) blob(ctx, 1102 + i * 15, 344 - rng() * 6, 7, 7, rng.pick(['#e8584a', '#ffcf5a', '#f29ab0', '#6f9a52', '#6f9a52']));
+    // an oar against the tower wall
+    ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(150, 640); ctx.lineTo(118, 420); ctx.stroke();
+    ctx.fillStyle = '#8a6a44'; ctx.beginPath(); ctx.ellipse(116, 404, 9, 28, -0.15, 0, Math.PI * 2); ctx.fill();
     grain(ctx, rng, W, SCENE_H, 12000, 0.06);
+  },
+
+  /** Fog that drifts slowly over the canal and curls along the dock edge. */
+  drawFog(ctx, t, thin) {
+    ctx.save();
+    for (let i = 0; i < 9; i += 1) {
+      const x = ((i * 173 + t * (12 + i * 2)) % 1700) - 220;
+      const y = 380 + (i % 3) * 34 + Math.sin(t * 0.4 + i) * 6;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 190);
+      g.addColorStop(0, `rgba(190,190,225,${thin ? 0.08 : 0.16})`);
+      g.addColorStop(1, 'rgba(190,190,225,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(x, y, 190, 40, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  /** A gull dozing on a piling, one eye open. */
+  drawGull(ctx, t) {
+    const x = 1050;
+    const y = 440;
+    ctx.fillStyle = '#e8e6ec';
+    ctx.beginPath(); ctx.ellipse(x, y - 14, 18, 11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 14, y - 26, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#7a8090'; ctx.beginPath(); ctx.ellipse(x - 6, y - 16, 14, 6, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e8b43a'; ctx.beginPath(); ctx.moveTo(x + 20, y - 27); ctx.lineTo(x + 32, y - 25 + Math.sin(t) * 0.5); ctx.lineTo(x + 20, y - 23); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(x + 15, y - 29, 3, (t % 5) < 0.2 ? 1 : 3);
   },
 
   /** The festival garland: paper lanterns strung from the tower and the teahouse to the dark lamp. */
@@ -154,6 +199,8 @@ export const dock = {
       if (lit) glow(ctx, lx, 354, 50, 'rgba(255,190,100,0.8)', 0.7);
     }
     ctx.restore();
+    dock.drawFog(ctx, t, lit);
+    if (game.mode !== 'end') dock.drawGull(ctx, t);
     // the driftwood bobbing in the canal until it is fished out
     if (!flag(s, 'gotDriftwood')) {
       ctx.save(); ctx.translate(470, 446 + Math.sin(t * 1.7) * 3); ctx.rotate(-0.08 + Math.sin(t) * 0.04);

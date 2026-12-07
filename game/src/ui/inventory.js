@@ -34,7 +34,7 @@ export function drawInventory(ctx, game, t) {
   ctx.fillStyle = '#e9d6b0'; ctx.font = `15px ${FONT.serif}`;
   ctx.fillText('Left click: walk, use, talk', 28, STRIP.y + 64);
   ctx.fillText('Right click: look closer', 28, STRIP.y + 84);
-  ctx.fillText('Space: show hotspots', 28, STRIP.y + 104);
+  ctx.fillText('Space: hotspots  ·  H: hint', 28, STRIP.y + 104);
   for (let i = 0; i < SLOTS; i += 1) {
     const r = slotRect(i);
     const item = s.inventory[i];

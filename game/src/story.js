@@ -18,6 +18,23 @@ export const TASKS = ['metAnsel', 'gotDriftwood', 'stoveLit', 'gaveTea', 'gotMot
 const line = (who, text) => ({ who, text });
 const act = (fn) => ({ act: fn });
 
+/** Pip thinks aloud about her next step: the H key. */
+export function hintFor(s) {
+  if (!flag(s, 'metAnsel')) return 'Ansel is waiting by his ferry. I should ask him what\'s wrong.';
+  if (!flag(s, 'gotDriftwood')) return flag(s, 'gotHook') ? 'That driftwood in the canal... the boathook could reach it.' : 'Brindle needs wood, and something is floating in the canal. If only I had a long pole.';
+  if (!flag(s, 'stoveLit')) return 'Brindle\'s stove is cold. The driftwood would burn nicely.';
+  if (!flag(s, 'gaveTea')) {
+    if (has(s, 'sweettea') && recalls(s, 'ansel', 'sweet')) return 'Ansel wants it bitter. Brindle can fix this cup.';
+    return has(s, 'tea') || has(s, 'sweettea') ? 'Ansel\'s tea is ready. Better hand it over before it cools.' : 'The kettle sings. Brindle will brew for Ansel if I tell her how he takes it. His mug might say.';
+  }
+  if (!flag(s, 'hatchOpen')) return 'I have Ansel\'s key. The harbor lamp hatch should open now.';
+  if (!flag(s, 'gotMoths')) {
+    if (has(s, 'bait')) return 'A honeyed jar. The glow-moths up the tower will love it.';
+    return 'A lively flame... the glow-moths in the bell tower! Moths take honey, says Brindle\'s chart. And they\'d need a jar.';
+  }
+  return 'The moths are glowing in their jar. Into the lamp with them!';
+}
+
 /** Left click on a hotspot with nothing in hand. */
 export function useSpot(game, id) {
   const s = game.state;

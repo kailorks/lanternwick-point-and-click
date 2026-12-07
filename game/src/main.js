@@ -5,8 +5,8 @@ import { offscreen, vignette } from './paint.js';
 import { drawPip } from './actors.js';
 import { clearSave, give, load, newState, save, take } from './state.js';
 import { createDialogue, advance, chooseOption, enqueue, isBusy, pump, tickDialogue } from './dialogue.js';
-import { GOALS, TASKS, combineItems, lookSpot, useItemOn, useSpot } from './story.js';
-import { ITEMS } from './items.js';
+import { GOALS, TASKS, combineItems, hintFor, lookSpot, useItemOn, useSpot } from './story.js';
+import { ITEMS, drawItemIcon } from './items.js';
 import { playSfx, startAudio, toggleMute } from './audio.js';
 import { bindInput } from './input.js';
 import { clampToWalk, scaleAt, stepWalk } from './walk.js';
@@ -14,7 +14,7 @@ import { drawHud } from './ui/hud.js';
 import { drawInventory, slotAt } from './ui/inventory.js';
 import { choiceAt, drawDialogue } from './ui/dialogue-box.js';
 import { drawCursor } from './ui/cursor.js';
-import { drawGlints, drawSpotTags } from './ui/hotspot-marks.js';
+import { drawGlints, drawHoverGlow, drawSpotTags } from './ui/hotspot-marks.js';
 import { drawEnding, drawTitle, titleButtons } from './screens.js';
 import { dock } from './scenes/dock.js';
 import { teahouse } from './scenes/teahouse.js';
@@ -63,6 +63,7 @@ const game = {
   mossyAwake: 0,
   bellSwing: 0,
   pointer: null,
+  offer: null,
 
   run(steps) { enqueue(this.dialogue, steps); pump(this.dialogue, this); },
   onLine(step) { this.speaker = step.who; status.textContent = `${step.who}: ${step.text}`; },
@@ -163,7 +164,14 @@ function primary(x, y) {
     game.pending = null;
     return;
   }
-  if (held) { s.selected = null; approach(spot, () => useItemOn(game, held, spot.id)); return; }
+  if (held) {
+    s.selected = null;
+    approach(spot, () => {
+      if (spot.verb === 'talk') game.offer = { item: held, until: game.t + 2.2 };
+      useItemOn(game, held, spot.id);
+    });
+    return;
+  }
   if (spot.verb === 'exit') { approach(spot, () => game.go(spot.to)); return; }
   approach(spot, () => useSpot(game, spot.id));
 }
@@ -195,6 +203,7 @@ function key(code) {
     game.state.selected = item && game.state.selected !== item ? item : null;
   }
   if (code === 'Escape') game.state.selected = null;
+  if (code === 'KeyH' && !isBusy(dlg)) game.run([{ who: 'pip', text: hintFor(game.state) }]);
 }
 
 const input = bindInput(canvas, { primary, secondary, key });
@@ -227,7 +236,8 @@ function drawScene(t) {
   scene.drawBack?.(ctx, game, t);
   const pip = game.state.pip;
   const pipBehind = pip.y < 590;
-  const drawHer = () => drawPip(ctx, pip.x, pip.y, scaleAt(scene, pip.y), pip.facing, t, pip.step, pip.walking, game.speaker === 'pip' && Boolean(game.dialogue.line));
+  const holding = game.offer && game.offer.until > t ? game.offer.item : null;
+  const drawHer = () => drawPip(ctx, pip.x, pip.y, scaleAt(scene, pip.y), pip.facing, t, pip.step, pip.walking, game.speaker === 'pip' && Boolean(game.dialogue.line), holding, drawItemIcon);
   if (pipBehind) drawHer();
   scene.drawFront?.(ctx, game, t);
   if (!pipBehind) drawHer();
@@ -244,6 +254,7 @@ function draw() {
     drawEnding(ctx, game, t, t - game.endAt);
   } else {
     const spots = spotsOf(game.scene);
+    drawHoverGlow(ctx, game.hover, t);
     drawGlints(ctx, spots, t);
     if (game.reveal) drawSpotTags(ctx, spots);
     drawHud(ctx, game);

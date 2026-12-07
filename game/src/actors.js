@@ -10,8 +10,9 @@ export function drawShadow(ctx, x, y, w) {
   ctx.restore();
 }
 
-/** Pip: feet at (x, y); `walk` is the stride phase, `talking` opens her mouth. */
-export function drawPip(ctx, x, y, s, facing, t, walk = 0, moving = false, talking = false) {
+/** Pip: feet at (x, y); `walk` is the stride phase, `talking` opens her mouth, `holding` is an
+ * item she holds out in front of her (painted by `drawHeld`). */
+export function drawPip(ctx, x, y, s, facing, t, walk = 0, moving = false, talking = false, holding = null, drawHeld = null) {
   drawShadow(ctx, x, y, 34 * s);
   ctx.save();
   ctx.translate(x, y);
@@ -32,10 +33,11 @@ export function drawPip(ctx, x, y, s, facing, t, walk = 0, moving = false, talki
   ctx.beginPath(); ctx.moveTo(-17, -112); ctx.quadraticCurveTo(-30, -70, -28, -42); ctx.lineTo(28, -42); ctx.quadraticCurveTo(30, -70, 17, -112); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#e9c46a'; for (let i = 0; i < 3; i += 1) { ctx.beginPath(); ctx.arc(4, -98 + i * 17, 2.8, 0, Math.PI * 2); ctx.fill(); }
   // arm swinging
-  const arm = moving ? -Math.sin(walk) * 0.5 : Math.sin(t * 1.5) * 0.06;
+  const arm = holding ? -1.25 : moving ? -Math.sin(walk) * 0.5 : Math.sin(t * 1.5) * 0.06;
   ctx.save(); ctx.translate(-2, -104); ctx.rotate(arm);
   ctx.strokeStyle = '#2f7470'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(2, 40); ctx.stroke();
   ctx.fillStyle = '#f2c9a0'; ctx.beginPath(); ctx.arc(2, 44, 6, 0, Math.PI * 2); ctx.fill();
+  if (holding && drawHeld) { ctx.translate(2, 52); ctx.rotate(-arm); drawHeld(ctx, holding, 4, -6, 40, t); }
   ctx.restore();
   // scarf: a long red tail that streams behind her
   const flutter = Math.sin(t * 6 + walk) * 5;

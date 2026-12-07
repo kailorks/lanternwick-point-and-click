@@ -17,15 +17,23 @@ export function drawGlints(ctx, spots, t) {
     const p = (Math.sin(t * 2.2 + i * 1.9) + 1) / 2;
     const x = c.x + Math.sin(i * 7.1) * spot.rect[2] * 0.2;
     const y = spot.rect[1] + Math.min(30, spot.rect[3] * 0.25);
-    glow(ctx, x, y, 14 + p * 10, 'rgba(255,240,190,0.9)', 0.35 + p * 0.4);
+    glow(ctx, x, y, 20 + p * 12, 'rgba(255,240,190,0.9)', 0.45 + p * 0.4);
     ctx.save();
     ctx.translate(x, y); ctx.rotate(t * 0.8 + i);
     ctx.fillStyle = `rgba(255,250,220,${0.5 + p * 0.5})`;
     ctx.beginPath();
-    for (let k = 0; k < 8; k += 1) { const a = (k / 8) * Math.PI * 2; const r = k % 2 ? 2 : 6 + p * 3; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    for (let k = 0; k < 8; k += 1) { const a = (k / 8) * Math.PI * 2; const r = k % 2 ? 2.5 : 8 + p * 4; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
     ctx.closePath(); ctx.fill();
     ctx.restore();
   });
+}
+
+/** A warm wash over whatever the pointer rests on, so it lifts out of the painting. */
+export function drawHoverGlow(ctx, spot, t) {
+  if (!spot || !spot.rect) return;
+  const c = spotCenter(spot);
+  const r = Math.max(spot.rect[2], spot.rect[3]) * 0.62;
+  glow(ctx, c.x, c.y, r, 'rgba(255,214,140,0.9)', 0.22 + Math.sin(t * 4) * 0.04);
 }
 
 export function drawSpotTags(ctx, spots) {

@@ -54,6 +54,20 @@ export const teahouse = {
     verticalGradient(ctx, 0, 540, W, SCENE_H - 540, [[0, '#5a3424'], [1, '#2e1a14']]);
     for (let i = 0; i < 9; i += 1) { ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(0, 548 + i * 15 + i * i * 0.5, W, 2); }
     brushStrokes(ctx, rng, 0, 540, W, 140, ['#6a4030', '#3a2218', '#7a4a34'], 400, 40, 0.12);
+    // a round woven rug by the stove
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    for (let r = 0; r < 4; r += 1) {
+      ctx.fillStyle = ['#5a2420', '#8a5a2e', '#4a2e48', '#7a4a26'][r];
+      ctx.beginPath(); ctx.ellipse(500, 626, 200 - r * 40, 40 - r * 8, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    // bunches of drying herbs along the beam
+    for (let i = 0; i < 7; i += 1) {
+      const hx = 120 + i * 70;
+      ctx.strokeStyle = '#2a1712'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hx, 74); ctx.lineTo(hx, 92); ctx.stroke();
+      for (let k = 0; k < 6; k += 1) blob(ctx, hx + rng.range(-9, 9), 100 + k * 5, 6, 10, rng.pick(['#6f9a52', '#8aa860', '#a8b870', '#c9a050']));
+    }
     // counter
     ctx.fillStyle = '#4a2a1c'; ctx.fillRect(700, 430, 420, 130);
     ctx.fillStyle = '#6a3e28'; ctx.fillRect(690, 420, 440, 18);
@@ -99,7 +113,7 @@ export const teahouse = {
 
   drawFront(ctx, game, t) {
     const s = game.state;
-    drawBrindle(ctx, 900, 470, 1.15, t, game.speaker === 'brindle');
+    drawBrindle(ctx, 900, 470, 1.3, t, game.speaker === 'brindle');
     // counter front drawn over her legs
     ctx.fillStyle = '#4a2a1c'; ctx.fillRect(700, 438, 420, 122);
     ctx.fillStyle = '#6a3e28'; ctx.fillRect(690, 420, 440, 18);
@@ -129,7 +143,7 @@ export const teahouse = {
   },
 
   hotspots: [
-    { id: 'brindle', label: 'Brindle the tea-toad', verb: 'talk', rect: [830, 300, 150, 130], stand: [800, 610], face: 1 },
+    { id: 'brindle', label: 'Brindle the tea-toad', verb: 'talk', rect: [820, 270, 170, 160], stand: [800, 610], face: 1 },
     { id: 'stove', label: 'the stove', action: 'Light', verb: 'use', rect: [210, 290, 190, 270], stand: [420, 610], face: -1 },
     { id: 'cakes', label: 'Honey cakes', verb: 'take', rect: [1006, 346, 98, 72], stand: [1060, 610], face: 1, when: (s) => !flag(s, 'gotCake') },
     { id: 'chart', label: 'Tea chart', verb: 'look', rect: [330, 120, 170, 200], stand: [470, 600], face: -1 },

@@ -32,7 +32,8 @@ export function setupShot(game, name, { SCENES }) {
   if (name === 'cover') {
     // Pip hands Ansel the bitter tea she went back for; he remembers the honeyed cup.
     const s = stateAt(3);
-    s.inventory = ['boathook', 'cake', 'jar', 'tea'];
+    s.inventory = ['boathook', 'cake', 'jar'];
+    game.offer = { item: 'tea', until: 99 };
     Object.assign(s.pip, { x: 790, y: 622, tx: 790, ty: 622, facing: 1 });
     game.state = s;
     game.scene = SCENES.dock;
@@ -50,7 +51,7 @@ export function setupShot(game, name, { SCENES }) {
     game.dialogue.choice = { choices: [{ text: 'Ansel. Bitter: his mug says NO HONEY.' }, { text: 'Ansel. With lots of honey!' }] };
     game.dialogue.hover = 0;
     game.speaker = 'brindle';
-    Object.assign(game.pointer, { x: 560, y: 118 });
+    Object.assign(game.pointer, { x: 1050, y: 128 });
     game.hover = null;
   } else if (name === 'tower') {
     const s = stateAt(4);
