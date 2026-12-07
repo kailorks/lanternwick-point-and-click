@@ -3,7 +3,7 @@
 import { SCENE_H, VIEW } from '../config.js';
 import { makeRng } from '../rng.js';
 import { blob, brushStrokes, glow, grain, paintOver, reflection, verticalGradient, wobblyShape } from '../paint.js';
-import { drawAnsel, drawMoth, drawMossy } from '../actors.js';
+import { drawAnsel, drawMoth, drawMossy, drawPip } from '../actors.js';
 import { flag, has } from '../state.js';
 
 export const dock = {
@@ -186,7 +186,8 @@ export const dock = {
     const s = game.state;
     const lit = flag(s, 'lampLit');
     dock.drawGarland(ctx, t);
-    const sail = game.mode === 'end' ? Math.min(260, (t - game.endAt) * 40) : 0;
+    const aboard = game.mode === 'end';
+    const sail = aboard ? -Math.min(120, (t - game.endAt) * 20) : 0;
     const bobY = Math.sin(t * 1.3) * 3;
     // ferry
     ctx.save(); ctx.translate(sail, bobY);
@@ -198,6 +199,11 @@ export const dock = {
       ctx.strokeStyle = '#1c1416'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx, 420); ctx.lineTo(lx, 360); ctx.stroke();
       ctx.fillStyle = lit ? '#ffd27a' : '#40465e'; ctx.fillRect(lx - 7, 346, 14, 16);
       if (lit) glow(ctx, lx, 354, 50, 'rgba(255,190,100,0.8)', 0.7);
+    }
+    if (aboard) {
+      // Pip and Ansel on deck, Ansel poling them out into the fog
+      drawPip(ctx, 790, 420, 0.72, 1, t, 0, false, false);
+      drawAnsel(ctx, 930, 420, 0.66, t, false, true);
     }
     ctx.restore();
     dock.drawFog(ctx, t, lit);
@@ -244,7 +250,7 @@ export const dock = {
       ctx.strokeStyle = '#c9c4b8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(300, 410); ctx.lineTo(304, 398); ctx.arc(312, 400, 8, Math.PI, -0.2); ctx.stroke();
     }
     drawMossy(ctx, 370, 486, 1, t, game.mossyAwake > t);
-    drawAnsel(ctx, 930, 596, 1.05, t, game.speaker === 'ansel', flag(s, 'gaveTea'));
+    if (game.mode !== 'end') drawAnsel(ctx, 930, 596, 1.05, t, game.speaker === 'ansel', flag(s, 'gaveTea'));
     if (lit) for (let i = 0; i < 4; i += 1) reflectGlimmer(ctx, t, i);
   },
 

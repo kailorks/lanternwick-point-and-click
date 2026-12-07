@@ -45,7 +45,10 @@ export function drawEnding(ctx, game, t, since) {
     const x = (i * 97 + since * 18 * (1 + (i % 3) * 0.3)) % (VIEW.width + 80) - 40;
     const y = 360 + (i % 5) * 22 + Math.sin(t * 1.5 + i) * 3;
     glow(ctx, x, y, 30, 'rgba(255,190,100,0.8)', 0.7);
-    ctx.fillStyle = '#ffd27a'; ctx.fillRect(x - 5, y - 6, 10, 10);
+    // a little paper boat with a candle in it
+    ctx.fillStyle = '#e9dcc4';
+    ctx.beginPath(); ctx.moveTo(x - 11, y); ctx.lineTo(x + 11, y); ctx.lineTo(x + 7, y + 6); ctx.lineTo(x - 7, y + 6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffe7a6'; ctx.beginPath(); ctx.ellipse(x, y - 4, 2.5, 5, 0, 0, Math.PI * 2); ctx.fill();
   }
   const fade = Math.min(1, since / 2.5);
   ctx.globalAlpha = fade;

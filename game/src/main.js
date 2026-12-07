@@ -254,9 +254,10 @@ function drawScene(t) {
   const pipBehind = pip.y < 590;
   const holding = game.offer && game.offer.until > t ? game.offer.item : null;
   const drawHer = () => drawPip(ctx, pip.x, pip.y, scaleAt(scene, pip.y), pip.facing, t, pip.step, pip.walking, game.speaker === 'pip' && Boolean(game.dialogue.line), holding, drawItemIcon);
-  if (pipBehind) drawHer();
+  const onDock = game.mode !== 'end';
+  if (pipBehind && onDock) drawHer();
   scene.drawFront?.(ctx, game, t);
-  if (!pipBehind) drawHer();
+  if (!pipBehind && onDock) drawHer();
   vignette(ctx, VIEW.width, SCENE_H, 0.38);
 }
 
