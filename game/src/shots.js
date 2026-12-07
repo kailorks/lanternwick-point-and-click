@@ -73,7 +73,7 @@ export function setupShot(game, name, { SCENES }) {
     game.state = newState();
     game.scene = SCENES.dock;
     game.mode = 'title';
-    Object.assign(game.pointer, { x: 700, y: 396 });
+    Object.assign(game.pointer, { x: 786, y: 406 });
     game.titleHover = 'new';
   } else if (name === 'journal') {
     const s = stateAt(4);

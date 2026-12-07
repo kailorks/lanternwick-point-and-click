@@ -6,7 +6,16 @@ import { drawMoth } from './actors.js';
 export function drawTitle(ctx, game, t, hasSave) {
   ctx.fillStyle = 'rgba(6,8,20,0.45)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
-  for (let i = 0; i < 9; i += 1) drawMoth(ctx, 640 + Math.cos(t * 0.6 + i * 0.7) * (200 + i * 12), 250 + Math.sin(t * 0.9 + i) * 60, t, i, 1);
+  // a soft dark pool behind the lettering so it reads over the busy dock
+  const pool = ctx.createRadialGradient(640, 300, 40, 640, 300, 560);
+  pool.addColorStop(0, 'rgba(6,8,20,0.6)'); pool.addColorStop(1, 'rgba(6,8,20,0)');
+  ctx.fillStyle = pool;
+  ctx.fillRect(0, 0, VIEW.width, VIEW.height);
+  // glow-moths circling the title, never across it
+  for (let i = 0; i < 9; i += 1) {
+    const a = t * 0.25 + (i / 9) * Math.PI * 2;
+    drawMoth(ctx, 640 + Math.cos(a) * (500 + Math.sin(t + i) * 14), 300 + Math.sin(a) * (178 + Math.cos(t * 1.3 + i) * 10), t, i, 1);
+  }
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffd98a';
   ctx.font = `bold 104px ${FONT.serif}`;
@@ -26,9 +35,12 @@ export function drawTitle(ctx, game, t, hasSave) {
     ctx.font = `bold 26px ${FONT.serif}`;
     ctx.fillText(b.label, b.x + b.w / 2, b.y + 35);
   }
+  roundRect(ctx, 220, 628, 840, 36, 18);
+  ctx.fillStyle = 'rgba(8,10,24,0.72)';
+  ctx.fill();
   ctx.fillStyle = '#e9d6b0';
   ctx.font = `18px ${FONT.serif}`;
-  ctx.fillText('Click to walk, talk and use  ·  right click to look  ·  Space: hotspots  ·  H: hint  ·  J: journal  ·  M: sound', 640, 520);
+  ctx.fillText('Click to walk, talk and use  ·  right click to look  ·  Space: hotspots  ·  H: hint  ·  J: journal  ·  M: sound', 640, 652);
   ctx.textAlign = 'left';
 }
 
